@@ -129,7 +129,7 @@ Optional API keys (`backend/.env`):
 - **[PPT Outline, One-Page Poster & Short Pitches](docs/PPT_OUTLINE_AND_POSTER.md)**
 - **[5-Minute Live Demo Script & Judge Q&A](docs/DEMO_SCRIPT_LJ2027.md)**
 - **[ML Evaluation Report (10 Charts)](docs/ML_EVALUATION_REPORT.md)**
-- **[Technical Architecture](docs/ARCHITECTURE.md)**
+- **[Technical Architecture](docs/architecture.md)**
 - **[REST API Documentation](docs/API_DOCUMENTATION.md)**
 - **[Deployment Guide (Vercel + Render + Supabase)](docs/DEPLOYMENT_GUIDE.md)**
 - **[QA & Security Testing Report](docs/TESTING_REPORT.md)**

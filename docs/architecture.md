@@ -340,7 +340,7 @@ khedutmittraAI/
 │   └── reports/                      # Evaluation JSON reports
 ├── datasets/                         # Lifecycle-separated datasets (raw/processed/seeds)
 ├── notebooks/                        # EDA & experimentation notebooks
-├── docs/                             # ARCHITECTURE.md & model-cards/
+├── docs/                             # architecture.md & model-cards/
 ├── tests/                            # Cross-cutting test plans (api/, ml/, e2e/)
 ├── docker-compose.yml
 ├── .env.example
