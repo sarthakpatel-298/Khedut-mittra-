@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Databases & local uploads
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/storage/
+backend/uploads/
+data/raw/*.csv
+data/raw/*.zip
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+node_modules/
+*.log
+npm-debug.log*
+
+# Environment secrets & keys (keep *.example templates)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.pem
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

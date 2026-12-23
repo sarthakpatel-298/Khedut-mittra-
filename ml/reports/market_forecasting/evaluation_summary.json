@@ -1,0 +1,172 @@
+{
+  "model_name": "price_forecaster",
+  "model_version": "v2-chronological-multi-model",
+  "trained_at": "2026-12-23T14:44:34.578618+00:00",
+  "data_sources": [
+    "DEMO_SNAPSHOT"
+  ],
+  "is_demo_trained": true,
+  "horizons_days": [
+    7,
+    14,
+    30
+  ],
+  "feature_columns": [
+    "lag_1",
+    "lag_3",
+    "lag_7",
+    "lag_14",
+    "lag_30",
+    "roll_mean_7",
+    "roll_mean_14",
+    "roll_mean_30",
+    "roll_std_14",
+    "pct_chg_7",
+    "month_sin",
+    "month_cos",
+    "arrivals_lag_1",
+    "arrivals_mean_7",
+    "rel_to_30d"
+  ],
+  "validation_strategy": "Chronological 80/20 time-ordered holdout (zero future leakage)",
+  "metrics_by_horizon": {
+    "7d": {
+      "selected": "linear_regression",
+      "beats_naive": true,
+      "train_rows": 16728,
+      "test_rows": 4148,
+      "cutoff_date": "2026-10-05",
+      "rel_q10": -0.0235,
+      "rel_q90": 0.0269,
+      "comparison": {
+        "baseline_naive": {
+          "mae_inr": 147.64,
+          "rmse_inr": 290.25,
+          "mape_pct": 1.56,
+          "smape_pct": 1.56
+        },
+        "baseline_ma7": {
+          "mae_inr": 161.86,
+          "rmse_inr": 319.39,
+          "mape_pct": 1.73,
+          "smape_pct": 1.72
+        },
+        "linear_regression": {
+          "mae_inr": 147.2,
+          "rmse_inr": 290.44,
+          "mape_pct": 1.57,
+          "smape_pct": 1.58,
+          "directional_accuracy": 0.5188
+        },
+        "random_forest": {
+          "mae_inr": 150.83,
+          "rmse_inr": 301.75,
+          "mape_pct": 1.6,
+          "smape_pct": 1.6,
+          "directional_accuracy": 0.5287
+        },
+        "xgboost": {
+          "mae_inr": 148.61,
+          "rmse_inr": 299.04,
+          "mape_pct": 1.56,
+          "smape_pct": 1.56,
+          "directional_accuracy": 0.5504
+        }
+      }
+    },
+    "14d": {
+      "selected": "xgboost",
+      "beats_naive": true,
+      "train_rows": 16320,
+      "test_rows": 4080,
+      "cutoff_date": "2026-09-28",
+      "rel_q10": -0.0341,
+      "rel_q90": 0.0338,
+      "comparison": {
+        "baseline_naive": {
+          "mae_inr": 204.28,
+          "rmse_inr": 403.93,
+          "mape_pct": 2.17,
+          "smape_pct": 2.16
+        },
+        "baseline_ma7": {
+          "mae_inr": 212.17,
+          "rmse_inr": 416.26,
+          "mape_pct": 2.29,
+          "smape_pct": 2.28
+        },
+        "linear_regression": {
+          "mae_inr": 200.88,
+          "rmse_inr": 394.48,
+          "mape_pct": 2.19,
+          "smape_pct": 2.19,
+          "directional_accuracy": 0.5551
+        },
+        "random_forest": {
+          "mae_inr": 235.63,
+          "rmse_inr": 469.56,
+          "mape_pct": 2.5,
+          "smape_pct": 2.49,
+          "directional_accuracy": 0.5265
+        },
+        "xgboost": {
+          "mae_inr": 194.91,
+          "rmse_inr": 392.59,
+          "mape_pct": 2.1,
+          "smape_pct": 2.1,
+          "directional_accuracy": 0.5806
+        }
+      }
+    },
+    "30d": {
+      "selected": "xgboost",
+      "beats_naive": true,
+      "train_rows": 15504,
+      "test_rows": 3808,
+      "cutoff_date": "2026-09-14",
+      "rel_q10": -0.0435,
+      "rel_q90": 0.0461,
+      "comparison": {
+        "baseline_naive": {
+          "mae_inr": 277.05,
+          "rmse_inr": 523.55,
+          "mape_pct": 3.05,
+          "smape_pct": 3.01
+        },
+        "baseline_ma7": {
+          "mae_inr": 281.48,
+          "rmse_inr": 522.3,
+          "mape_pct": 3.14,
+          "smape_pct": 3.1
+        },
+        "linear_regression": {
+          "mae_inr": 269.28,
+          "rmse_inr": 498.18,
+          "mape_pct": 3.07,
+          "smape_pct": 3.08,
+          "directional_accuracy": 0.6326
+        },
+        "random_forest": {
+          "mae_inr": 280.25,
+          "rmse_inr": 537.38,
+          "mape_pct": 3.11,
+          "smape_pct": 3.1,
+          "directional_accuracy": 0.5588
+        },
+        "xgboost": {
+          "mae_inr": 244.55,
+          "rmse_inr": 458.37,
+          "mape_pct": 2.74,
+          "smape_pct": 2.74,
+          "directional_accuracy": 0.6289
+        }
+      }
+    }
+  },
+  "charts": [
+    "ml/reports/market_forecasting/01_model_comparison_mae.png",
+    "ml/reports/market_forecasting/02_groundnut_backtest_overlay.png",
+    "ml/reports/market_forecasting/03_residual_distribution.png"
+  ],
+  "limitations": "Currently trained on DEMO_SNAPSHOT seasonal series (~400 days) because DATA_GOV_IN_API_KEY is not configured. Do NOT present these predictions as guaranteed real-world prices. Classical SARIMA/Prophet models are deferred until >=2 full annual cycles of verified live Agmarknet observations exist."
+}

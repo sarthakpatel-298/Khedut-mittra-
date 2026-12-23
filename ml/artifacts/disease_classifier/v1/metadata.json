@@ -1,0 +1,23 @@
+{
+  "model_name": "crop_disease_classifier",
+  "model_version": "v1-mobilenetv2-plantvillage-onnx",
+  "source_repo": "onnx-community/mobilenet_v2_1.0_224-plant-disease-identification-ONNX",
+  "base_checkpoint": "linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification",
+  "downloaded_at": "2026-12-23T14:52:09.776179+00:00",
+  "num_classes": 38,
+  "onnx_file": "onnx/model.onnx",
+  "confidence_threshold": 0.55,
+  "supported_gujarat_core_crops": [
+    "maize"
+  ],
+  "unsupported_gujarat_core_crops": [
+    "groundnut",
+    "cotton",
+    "wheat",
+    "cumin",
+    "castor",
+    "bajra",
+    "paddy"
+  ],
+  "limitations": "Trained on controlled PlantVillage lab photos (38 classes). Does NOT include groundnut, cotton, wheat, cumin, castor, bajra, or paddy. Accuracy can drop significantly on cluttered field photos, variable sunlight, nutrient deficiencies, or mixed infections. Never treat predictions as a certain diagnosis."
+}

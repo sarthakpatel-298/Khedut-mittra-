@@ -1,0 +1,217 @@
+{
+  "model_name": "crop_recommender",
+  "model_version": "v2-xgboost",
+  "selected_algorithm": "xgboost",
+  "trained_at": "2026-12-23T14:40:37.468526+00:00",
+  "dataset_name": "gujarat_crop_suitability_v2 (ICAR/JAU agronomic-anchored synthetic)",
+  "dataset_path": "datasets\\processed\\gujarat_crop_suitability_v2.csv",
+  "dataset_is_synthetic": true,
+  "dataset_rows": 4400,
+  "train_rows": 3520,
+  "test_rows": 880,
+  "dataset_sha256_prefix": "6f9367e68176a80c",
+  "class_labels": [
+    "bajra",
+    "castor",
+    "cotton",
+    "cumin",
+    "groundnut",
+    "maize",
+    "paddy",
+    "wheat"
+  ],
+  "categorical_features": [
+    "district_slug",
+    "soil_type",
+    "water_availability",
+    "farming_season"
+  ],
+  "numeric_features": [
+    "soil_ph",
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "rainfall_mm",
+    "temperature_c",
+    "humidity_pct",
+    "land_area_ha",
+    "budget_per_ha_inr"
+  ],
+  "feature_columns": [
+    "district_slug",
+    "soil_type",
+    "water_availability",
+    "farming_season",
+    "soil_ph",
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "rainfall_mm",
+    "temperature_c",
+    "humidity_pct",
+    "land_area_ha",
+    "budget_per_ha_inr"
+  ],
+  "validation_strategy": "80/20 Stratified holdout + 5-fold StratifiedKFold on train split (zero leakage)",
+  "metrics": {
+    "accuracy": 0.7489,
+    "macro_precision": 0.7275,
+    "macro_recall": 0.6642,
+    "macro_f1": 0.6868,
+    "weighted_f1": 0.7489,
+    "top3_hit_rate": 0.9773
+  },
+  "candidate_comparison": {
+    "decision_tree": {
+      "cv_accuracy_mean": 0.6301,
+      "cv_macro_f1_mean": 0.5921,
+      "test_accuracy": 0.6386,
+      "test_macro_precision": 0.5681,
+      "test_macro_recall": 0.6217,
+      "test_macro_f1": 0.5863,
+      "test_weighted_f1": 0.6464,
+      "test_top3_hit_rate": 0.8239
+    },
+    "random_forest": {
+      "cv_accuracy_mean": 0.7278,
+      "cv_macro_f1_mean": 0.6284,
+      "test_accuracy": 0.708,
+      "test_macro_precision": 0.7047,
+      "test_macro_recall": 0.6105,
+      "test_macro_f1": 0.638,
+      "test_weighted_f1": 0.7074,
+      "test_top3_hit_rate": 0.9795
+    },
+    "xgboost": {
+      "cv_accuracy_mean": 0.7472,
+      "cv_macro_f1_mean": 0.662,
+      "test_accuracy": 0.7489,
+      "test_macro_precision": 0.7275,
+      "test_macro_recall": 0.6642,
+      "test_macro_f1": 0.6868,
+      "test_weighted_f1": 0.7489,
+      "test_top3_hit_rate": 0.9773
+    }
+  },
+  "eda_summary": {
+    "rows": 4400,
+    "columns": 14,
+    "duplicate_rows": 0,
+    "missing_counts": {
+      "soil_ph": 231,
+      "nitrogen": 270,
+      "phosphorus": 245,
+      "potassium": 273,
+      "humidity_pct": 160
+    },
+    "class_distribution": {
+      "bajra": 1183,
+      "castor": 1237,
+      "cotton": 390,
+      "cumin": 290,
+      "groundnut": 182,
+      "maize": 595,
+      "paddy": 60,
+      "wheat": 463
+    },
+    "numeric_summary": {
+      "soil_ph": {
+        "count": 4169.0,
+        "mean": 7.19,
+        "std": 0.71,
+        "min": 5.2,
+        "25%": 6.71,
+        "50%": 7.19,
+        "75%": 7.67,
+        "max": 8.8
+      },
+      "nitrogen": {
+        "count": 4130.0,
+        "mean": 75.74,
+        "std": 36.06,
+        "min": 10.0,
+        "25%": 50.12,
+        "50%": 74.8,
+        "75%": 99.88,
+        "max": 165.0
+      },
+      "phosphorus": {
+        "count": 4155.0,
+        "mean": 48.21,
+        "std": 18.33,
+        "min": 12.0,
+        "25%": 35.6,
+        "50%": 48.0,
+        "75%": 61.1,
+        "max": 95.0
+      },
+      "potassium": {
+        "count": 4127.0,
+        "mean": 40.52,
+        "std": 17.34,
+        "min": 10.0,
+        "25%": 27.85,
+        "50%": 40.0,
+        "75%": 52.2,
+        "max": 95.0
+      },
+      "rainfall_mm": {
+        "count": 4400.0,
+        "mean": 432.04,
+        "std": 268.14,
+        "min": 80.0,
+        "25%": 213.6,
+        "50%": 339.5,
+        "75%": 640.45,
+        "max": 1364.5
+      },
+      "temperature_c": {
+        "count": 4400.0,
+        "mean": 26.12,
+        "std": 5.46,
+        "min": 11.0,
+        "25%": 21.4,
+        "50%": 27.3,
+        "75%": 30.4,
+        "max": 38.8
+      },
+      "humidity_pct": {
+        "count": 4240.0,
+        "mean": 56.37,
+        "std": 16.1,
+        "min": 20.0,
+        "25%": 44.7,
+        "50%": 56.4,
+        "75%": 68.2,
+        "max": 95.0
+      },
+      "land_area_ha": {
+        "count": 4400.0,
+        "mean": 2.19,
+        "std": 1.57,
+        "min": 0.3,
+        "25%": 1.16,
+        "50%": 1.8,
+        "75%": 2.77,
+        "max": 18.0
+      },
+      "budget_per_ha_inr": {
+        "count": 4400.0,
+        "mean": 38991.37,
+        "std": 13894.69,
+        "min": 12000.0,
+        "25%": 29442.0,
+        "50%": 38925.5,
+        "75%": 48309.5,
+        "max": 82000.0
+      }
+    }
+  },
+  "charts": [
+    "ml/reports/crop_recommendation/01_eda_class_and_missing.png",
+    "ml/reports/crop_recommendation/02_model_comparison.png",
+    "ml/reports/crop_recommendation/03_confusion_matrix.png",
+    "ml/reports/crop_recommendation/04_feature_importance.png"
+  ],
+  "limitations": "Generic public Kaggle Crop_recommendation.csv omits key Gujarat/Saurashtra crops (groundnut, cumin/jeera, castor, wheat, bajra). Therefore v2 is trained on a documented 13-feature synthetic benchmark anchored on ICAR/JAU published soil, pH, NPK, climate, water, and budget bands \u2014 NOT empirical farm-level surveys. Always combine with Soil Health Card testing and local KVK consultation."
+}

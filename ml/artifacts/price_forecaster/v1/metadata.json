@@ -1,0 +1,134 @@
+{
+  "model_name": "price_forecaster",
+  "model_version": "v1-chronological-pooled",
+  "trained_at": "2026-12-23T14:16:11.135085+00:00",
+  "data_sources": [
+    "DEMO_SNAPSHOT"
+  ],
+  "is_demo_trained": true,
+  "horizons_days": [
+    7,
+    14,
+    30
+  ],
+  "feature_columns": [
+    "lag_1",
+    "lag_3",
+    "lag_7",
+    "lag_14",
+    "lag_30",
+    "roll_mean_7",
+    "roll_mean_14",
+    "roll_mean_30",
+    "roll_std_14",
+    "pct_chg_7",
+    "month_sin",
+    "month_cos",
+    "arrivals_lag_1",
+    "arrivals_mean_7",
+    "rel_to_30d"
+  ],
+  "validation_strategy": "Chronological 80/20 time-ordered holdout (leakage-free)",
+  "metrics_by_horizon": {
+    "7d": {
+      "selected": "ridge",
+      "beats_naive": true,
+      "train_rows": 16728,
+      "test_rows": 4148,
+      "cutoff_date": "2026-10-05",
+      "rel_q10": -0.0238,
+      "rel_q90": 0.0269,
+      "comparison": {
+        "baseline_naive": {
+          "mae_inr": 147.64,
+          "rmse_inr": 290.25,
+          "smape_pct": 1.56
+        },
+        "baseline_ma7": {
+          "mae_inr": 161.86,
+          "rmse_inr": 319.39,
+          "smape_pct": 1.72
+        },
+        "ridge": {
+          "mae_inr": 146.93,
+          "rmse_inr": 288.35,
+          "smape_pct": 1.58,
+          "directional_accuracy": 0.5152
+        },
+        "xgboost": {
+          "mae_inr": 148.61,
+          "rmse_inr": 299.04,
+          "smape_pct": 1.56,
+          "directional_accuracy": 0.5504
+        }
+      }
+    },
+    "14d": {
+      "selected": "xgboost",
+      "beats_naive": true,
+      "train_rows": 16320,
+      "test_rows": 4080,
+      "cutoff_date": "2026-09-28",
+      "rel_q10": -0.0341,
+      "rel_q90": 0.0338,
+      "comparison": {
+        "baseline_naive": {
+          "mae_inr": 204.28,
+          "rmse_inr": 403.93,
+          "smape_pct": 2.16
+        },
+        "baseline_ma7": {
+          "mae_inr": 212.17,
+          "rmse_inr": 416.26,
+          "smape_pct": 2.28
+        },
+        "ridge": {
+          "mae_inr": 199.99,
+          "rmse_inr": 391.98,
+          "smape_pct": 2.19,
+          "directional_accuracy": 0.5529
+        },
+        "xgboost": {
+          "mae_inr": 194.91,
+          "rmse_inr": 392.59,
+          "smape_pct": 2.1,
+          "directional_accuracy": 0.5806
+        }
+      }
+    },
+    "30d": {
+      "selected": "xgboost",
+      "beats_naive": true,
+      "train_rows": 15504,
+      "test_rows": 3808,
+      "cutoff_date": "2026-09-14",
+      "rel_q10": -0.0435,
+      "rel_q90": 0.0461,
+      "comparison": {
+        "baseline_naive": {
+          "mae_inr": 277.05,
+          "rmse_inr": 523.55,
+          "smape_pct": 3.01
+        },
+        "baseline_ma7": {
+          "mae_inr": 281.48,
+          "rmse_inr": 522.3,
+          "smape_pct": 3.1
+        },
+        "ridge": {
+          "mae_inr": 268.28,
+          "rmse_inr": 499.92,
+          "smape_pct": 3.07,
+          "directional_accuracy": 0.6334
+        },
+        "xgboost": {
+          "mae_inr": 244.55,
+          "rmse_inr": 458.37,
+          "smape_pct": 2.74,
+          "directional_accuracy": 0.6289
+        }
+      }
+    }
+  },
+  "limitations": "If data_sources includes DEMO_SNAPSHOT, metrics reflect backtesting on simulated seasonal mandi price data and MUST NOT be presented as live Agmarknet forecasting accuracy. Retrain automatically once real historical Agmarknet CSV/API series are ingested."
+}

@@ -1,0 +1,53 @@
+{
+  "model_name": "crop_recommender",
+  "model_version": "v1-xgboost",
+  "selected_algorithm": "xgboost",
+  "trained_at": "2026-12-23T14:15:42.411459+00:00",
+  "dataset_name": "saurashtra_agronomic_rule_anchored_synthetic_v1",
+  "dataset_is_synthetic": true,
+  "dataset_rows": 3200,
+  "dataset_sha256_prefix": "4a8bc68a619eb886",
+  "class_labels": [
+    "bajra",
+    "castor",
+    "cotton",
+    "cumin",
+    "groundnut",
+    "maize",
+    "paddy",
+    "wheat"
+  ],
+  "feature_columns": [
+    "district_slug",
+    "soil_type",
+    "season",
+    "water_tier",
+    "avg_rainfall_mm",
+    "budget_per_ha",
+    "temp_avg_c"
+  ],
+  "cv_strategy": "5-fold StratifiedKFold",
+  "metrics": {
+    "accuracy": 0.6991,
+    "macro_f1": 0.6446,
+    "top3_hit_rate": 0.9697
+  },
+  "candidate_comparison": {
+    "logistic_regression": {
+      "accuracy": 0.6778,
+      "macro_f1": 0.6201,
+      "top3_hit_rate": 0.9622
+    },
+    "random_forest": {
+      "accuracy": 0.6909,
+      "macro_f1": 0.6271,
+      "top3_hit_rate": 0.9625
+    },
+    "xgboost": {
+      "accuracy": 0.6991,
+      "macro_f1": 0.6446,
+      "top3_hit_rate": 0.9697
+    }
+  },
+  "limitations": "Trained on a synthetic rule-anchored agronomic benchmark derived from Saurashtra crop suitability ranges, NOT empirical farmer field surveys. Always paired with hard deterministic agronomic constraint filtering and local KVK/soil-testing advice."
+}
